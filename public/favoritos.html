@@ -1,0 +1,104 @@
+<!-- ============================================================
+     BOOKVERSE | favoritos.html | HTML separado de CSS e JavaScript.
+     Estilos: /style.css | Eventos e API: /script.js
+     Para alterar logo/capas/ilustrações: public/img/
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="Bookverse: descubra, avalie e favorite livros." name="description"/>
+  <title>
+   Favoritos | Bookverse
+  </title>
+  <link href="/img/marca-bookverse.png" rel="icon"/>
+  <link href="/style.css" rel="stylesheet"/>
+  <script defer="" src="/icons.js">
+  </script>
+  <script defer="" src="/script.js">
+  </script>
+ </head>
+ <body data-page="favorites">
+  <header class="site-header">
+   <div class="topbar">
+    <a aria-label="Ir para início" class="logo-link" href="/">
+     <img alt="Bookverse" class="logo" src="/img/logo-bookverse.png"/>
+    </a>
+    <form action="/explorar" class="search-form" method="get">
+     <span aria-hidden="true" class="search-symbol">
+      ⌕
+     </span>
+     <input aria-label="Pesquisar livros por título ou autor" id="buscaGlobal" name="busca" placeholder="O que deseja procurar?" type="search"/>
+     <button class="search-submit" type="submit">
+      Buscar
+     </button>
+    </form>
+    <div class="header-actions">
+     <button aria-expanded="false" aria-haspopup="true" class="account-trigger" id="accountTrigger" type="button">
+      <span class="user-symbol">
+       ◉
+      </span>
+      <span id="accountLabel">
+       Minha Conta
+      </span>
+     </button>
+     <a aria-label="Favoritos" class="header-favorite" href="/favoritos" id="favoritesShortcut">
+      ♧
+     </a>
+     <div class="account-menu" hidden="" id="accountMenu">
+     </div>
+    </div>
+   </div>
+   <nav aria-label="Gêneros" class="genre-nav" id="genreNav">
+    <a href="/explorar">
+     EXPLORAR
+    </a>
+    <a href="/explorar?genero=Romance">
+     ROMANCE
+    </a>
+    <a href="/explorar?genero=Terror">
+     TERROR
+    </a>
+    <a href="/explorar?genero=Suspense">
+     SUSPENSE
+    </a>
+    <a href="/explorar?genero=Ficção">
+     FICÇÃO
+    </a>
+    <a href="/explorar?genero=Educacional">
+     EDUCACIONAL
+    </a>
+   </nav>
+  </header>
+  <main class="catalog-page">
+   <section class="catalog-heading">
+    <div>
+     <h1>
+      <span class="bookmark-icon">
+       ▮
+      </span>
+      Essa é a sua lista de
+      <em>
+       favoritos
+      </em>
+     </h1>
+     <p>
+      Livros que você salvou para consultar depois.
+     </p>
+    </div>
+   </section>
+   <div class="book-grid" id="bookGrid">
+   </div>
+  </main>
+  <footer class="site-footer">
+   <span>
+    Bookverse · Seu universo de histórias
+   </span>
+   <span>
+    Projeto acadêmico · Engenharia de Software
+   </span>
+  </footer>
+ </body>
+</html>
+

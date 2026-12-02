@@ -1,0 +1,71 @@
+<!-- ============================================================
+     BOOKVERSE | login.html | HTML separado de CSS e JavaScript.
+     Estilos: /style.css | Eventos e API: /script.js
+     Para alterar logo/capas/ilustrações: public/img/
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="Bookverse: descubra, avalie e favorite livros." name="description"/>
+  <title>
+   Login | Bookverse
+  </title>
+  <link href="/img/marca-bookverse.png" rel="icon"/>
+  <link href="/style.css" rel="stylesheet"/>
+  <script defer="" src="/icons.js">
+  </script>
+  <script defer="" src="/script.js">
+  </script>
+ </head>
+ <body data-page="login">
+  <main class="auth-layout">
+   <div class="auth-art">
+    <a class="auth-logo" href="/">
+     <img alt="Bookverse" src="/img/logo-bookverse.png"/>
+    </a>
+    <!-- IMAGEM: substitua o arquivo public/img/ilustracao-leitura.jpg pela arte definitiva -->
+    <!-- IMAGEM: public/img/ilustracao-leitura.jpg, compartilhada por Login e Cadastro -->
+    <img alt="Livros, café e plantas" class="auth-illustration" src="/img/ilustracao-leitura.jpg"/>
+   </div>
+   <section class="auth-panel">
+    <h1>
+     Login
+    </h1>
+    <form class="auth-form" id="loginForm">
+     <label>
+      E-mail
+      <input name="email" placeholder="Digite seu e-mail" required="" type="email"/>
+     </label>
+     <label>
+      Senha
+      <div class="password-wrap">
+       <input id="loginPass" name="senha" placeholder="Digite sua senha" required="" type="password"/>
+       <button aria-label="Mostrar senha" class="toggle-pass" data-target="loginPass" type="button">
+        ◉
+       </button>
+      </div>
+     </label>
+     <p class="auth-note">
+      <a href="#" id="forgotPass">
+       Esqueci minha senha
+      </a>
+     </p>
+     <button class="btn btn-cream auth-button" type="submit">
+      ENTRAR
+     </button>
+     <div class="auth-bottom">
+      Não tem uma conta?
+      <a href="/cadastro">
+       Cadastrar
+      </a>
+     </div>
+     <p class="auth-feedback" id="authFeedback" role="status">
+     </p>
+    </form>
+   </section>
+  </main>
+ </body>
+</html>
+
