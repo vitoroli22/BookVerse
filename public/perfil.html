@@ -1,0 +1,143 @@
+<!-- ============================================================
+     BOOKVERSE | perfil.html | HTML separado de CSS e JavaScript.
+     Estilos: /style.css | Eventos e API: /script.js
+     Para alterar logo/capas/ilustrações: public/img/
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="Bookverse: descubra, avalie e favorite livros." name="description"/>
+  <title>
+   Editar Perfil | Bookverse
+  </title>
+  <link href="/img/marca-bookverse.png" rel="icon"/>
+  <link href="/style.css" rel="stylesheet"/>
+  <script defer="" src="/icons.js">
+  </script>
+  <script defer="" src="/script.js">
+  </script>
+ </head>
+ <body data-page="profile">
+  <header class="site-header">
+   <div class="topbar">
+    <a aria-label="Ir para início" class="logo-link" href="/">
+     <img alt="Bookverse" class="logo" src="/img/logo-bookverse.png"/>
+    </a>
+    <form action="/explorar" class="search-form" method="get">
+     <span aria-hidden="true" class="search-symbol">
+      ⌕
+     </span>
+     <input aria-label="Pesquisar livros por título ou autor" id="buscaGlobal" name="busca" placeholder="O que deseja procurar?" type="search"/>
+     <button class="search-submit" type="submit">
+      Buscar
+     </button>
+    </form>
+    <div class="header-actions">
+     <button aria-expanded="false" aria-haspopup="true" class="account-trigger" id="accountTrigger" type="button">
+      <span class="user-symbol">
+       ◉
+      </span>
+      <span id="accountLabel">
+       Minha Conta
+      </span>
+     </button>
+     <a aria-label="Favoritos" class="header-favorite" href="/favoritos" id="favoritesShortcut">
+      ♧
+     </a>
+     <div class="account-menu" hidden="" id="accountMenu">
+     </div>
+    </div>
+   </div>
+   <nav aria-label="Gêneros" class="genre-nav" id="genreNav">
+    <a href="/explorar">
+     EXPLORAR
+    </a>
+    <a href="/explorar?genero=Romance">
+     ROMANCE
+    </a>
+    <a href="/explorar?genero=Terror">
+     TERROR
+    </a>
+    <a href="/explorar?genero=Suspense">
+     SUSPENSE
+    </a>
+    <a href="/explorar?genero=Ficção">
+     FICÇÃO
+    </a>
+    <a href="/explorar?genero=Educacional">
+     EDUCACIONAL
+    </a>
+   </nav>
+  </header>
+  <main class="profile-page">
+   <div aria-hidden="true" class="profile-overlay">
+   </div>
+   <section class="profile-card">
+    <h1>
+     Editar Perfil
+    </h1>
+    <p class="ornament">
+     ─── ♧ ───
+    </p>
+    <form id="profileForm">
+     <div class="profile-avatar-wrap">
+      <img alt="Foto de perfil atual" id="profileAvatar" src="/img/avatar/padrao.svg"/>
+      <label class="avatar-edit" for="profilePhoto" title="Alterar foto">
+       ✎
+      </label>
+      <input accept=".jpg,.jpeg,.png" hidden="" id="profilePhoto" type="file"/>
+     </div>
+     <h2>
+      Informações da Conta
+     </h2>
+     <label>
+      Nome
+      <input id="profileName" minlength="2" name="nome" required=""/>
+     </label>
+     <label>
+      E-mail
+      <input aria-readonly="true" id="profileEmail" name="email" readonly=""/>
+     </label>
+     <div class="profile-password-label">
+      Senha
+      <span>
+       Altere abaixo, se desejar
+      </span>
+     </div>
+     <button class="btn btn-wine save-profile" type="submit">
+      Salvar
+     </button>
+     <p id="profileFeedback" role="status">
+     </p>
+    </form>
+    <!-- ALTERAÇÃO DE SENHA: rota PATCH /api/usuarios/senha -->
+    <form class="password-change-form" id="passwordChangeForm">
+     <label>
+      Senha atual
+      <input autocomplete="current-password" name="senhaAtual" required="" type="password"/>
+     </label>
+     <label>
+      Nova senha
+      <input autocomplete="new-password" minlength="6" name="novaSenha" required="" type="password"/>
+     </label>
+     <button class="btn btn-cream" type="submit">
+      Alterar senha
+     </button>
+     <p id="passwordFeedback" role="status">
+     </p>
+    </form>
+   </section>
+  </main>
+  <footer class="site-footer">
+   <span>
+    Bookverse · Seu universo de histórias
+   </span>
+   <span>
+    Projeto acadêmico · Engenharia de Software
+   </span>
+  </footer>
+ </body>
+</html>
+
