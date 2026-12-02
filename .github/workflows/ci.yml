@@ -1,0 +1,115 @@
+name: CI - BookVerse
+
+on:
+  push:
+    branches:
+      - "feature/**"
+      - development
+      - release
+      - main
+
+  pull_request:
+    branches:
+      - development
+      - release
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build/Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: bookverse_ci
+          POSTGRES_DB: bookverse
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PORT: 3000
+      PG_HOST: 127.0.0.1
+      PG_PORT: 5432
+      PG_DATABASE: bookverse
+      PG_USER: postgres
+      PG_PASSWORD: bookverse_ci
+      PGPASSWORD: bookverse_ci
+      NODE_ENV: test
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar sintaxe do servidor
+        run: npm run check
+
+      - name: Verificar arquivos JavaScript
+        run: |
+          find . -name "*.js" \
+            -not -path "./node_modules/*" \
+            -not -path "./.git/*" \
+            -print0 | xargs -0 -r -n 1 node --check
+
+      - name: Configurar banco de dados PostgreSQL
+        run: |
+          psql -h 127.0.0.1 -U postgres -d bookverse -v ON_ERROR_STOP=1 -f sql/schema.sql
+          psql -h 127.0.0.1 -U postgres -d bookverse -v ON_ERROR_STOP=1 -f sql/seed_livros.sql
+          psql -h 127.0.0.1 -U postgres -d bookverse -v ON_ERROR_STOP=1 -f sql/seed_home_extra.sql
+
+      - name: Inicializar servidor BookVerse
+        run: |
+          npm start > servidor.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fs http://localhost:3000/api/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat servidor.log
+          exit 1
+
+      - name: Testar conexão com o banco de dados
+        run: |
+          curl --fail --silent --show-error http://localhost:3000/api/health |
+          node -e "let s=''; process.stdin.on('data', d=>s+=d); process.stdin.on('end', ()=>{const r=JSON.parse(s); if(r.status!=='ok'||r.banco!=='conectado') process.exit(1); console.log('Banco conectado com sucesso');});"
+
+      - name: Testar catálogo de livros
+        run: |
+          curl --fail --silent --show-error http://localhost:3000/api/livros |
+          node -e "let s=''; process.stdin.on('data', d=>s+=d); process.stdin.on('end', ()=>{const r=JSON.parse(s); if(!Array.isArray(r)||r.length===0) process.exit(1); console.log('Catálogo validado:',r.length,'livros');});"
+
+      - name: Testar página inicial
+        run: |
+          curl --fail --silent --show-error http://localhost:3000/ -o /dev/null
+
+      - name: Armazenar logs do servidor
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-bookverse
+          path: servidor.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Finalizar validação
+        run: echo "Pipeline BookVerse executado com sucesso!"
